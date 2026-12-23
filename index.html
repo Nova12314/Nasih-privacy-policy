@@ -1,4 +1,3 @@
-
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -244,6 +243,22 @@
       margin-bottom: 0.15rem;
     }
 
+    .cta {
+      display: inline-block;
+      margin: 0.35rem 0 0.5rem;
+      background: #0e4f39;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+    }
+
+    .cta:hover,
+    .cta:focus {
+      background: #146a4d;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -265,7 +280,7 @@
 <body>
   <header>
     <div class="container">
-      <div class="badge">Legal Version 1.4 &bull; Effective Date: December 23, 2026 &bull; App Version 1.0</div>
+      <div class="badge">Legal Version 1.5 &bull; Effective Date: December 23, 2026 &bull; App Version 1.0</div>
       <h1>Nasih &mdash; Privacy Policy, Data Safety &amp; Terms</h1>
       <p>Complete disclosure of every data field, Android permission, system API, third-party SDK, security measure, Google Play Data Safety mapping, and account deletion procedure for <strong>Nasih</strong> (<code>com.aistudio.tariqdua.krmzpq</code>).</p>
       <nav aria-label="Page sections">
@@ -294,7 +309,7 @@
         <div class="meta-card"><strong>Application Name</strong>Nasih</div>
         <div class="meta-card"><strong>Android Package Name</strong><code>com.aistudio.tariqdua.krmzpq</code></div>
         <div class="meta-card"><strong>Version / Target SDK</strong>v1.0 (minSdk 24, targetSdk 37)</div>
-        <div class="meta-card"><strong>Effective Date / Legal Version</strong>December 23, 2026 (v1.4)</div>
+        <div class="meta-card"><strong>Effective Date / Legal Version</strong>December 23, 2026 (v1.5)</div>
         <div class="meta-card"><strong>Privacy &amp; Support Email</strong><a href="mailto:lethalyt798@gmail.com">lethalyt798@gmail.com</a></div>
         <div class="meta-card"><strong>Ads / Selling / Trackers</strong>None (0 ads, 0 trackers)</div>
       </div>
@@ -324,31 +339,31 @@
             </tr>
             <tr>
               <td><strong>Firestore</strong><br /><code>users/{uid}</code></td>
-              <td><code>userId</code>, <code>displayName</code> (default fallback is <code>"Seeker"</code>, never your email prefix), <code>city</code> (chosen city or resolved area label only &mdash; <strong>no GPS coordinates</strong>), <code>friendCode</code>, <code>dailyGoalDuas</code>, <code>totalXp</code>, <code>weeklyXp</code>, <code>weekKey</code>, <code>streakDays</code>, <code>lastActiveDate</code>, <code>lessonsCompleted</code>, <code>duasCompletedToday</code>, <code>salahLoggedToday</code>, <code>lastQuestDate</code>, <code>sleepGoalTime</code>, <code>badgeCount</code>, <code>createdAt</code>, <code>updatedAt</code></td>
+              <td><code>userId</code>, <code>displayName</code> (default fallback is <code>"Seeker"</code>, never your email prefix), <code>city</code> (chosen city or resolved area label only &mdash; <strong>no GPS coordinates</strong>), <code>friendCode</code>, <code>dailyGoalDuas</code>, <code>totalXp</code>, <code>weeklyXp</code>, <code>weekKey</code>, <code>streakDays</code>, <code>lastActiveDate</code>, <code>lessonsCompleted</code>, <code>duasCompletedToday</code>, <code>salahLoggedToday</code>, <code>lastQuestDate</code>, <code>sleepGoalTime</code>, <code>badgeCount</code>, <code>createdAt</code>, <code>updatedAt</code>, <code>expiresAt</code></td>
               <td><strong>Owner only</strong> (<code>request.auth.uid == userId</code>)</td>
               <td>App functionality, personal dashboard, goals, streaks, and cross-device cloud sync</td>
             </tr>
             <tr>
               <td><strong>Firestore</strong><br /><code>users/{uid}/duaProgress/{duaId}</code></td>
-              <td><code>duaId</code>, <code>masteryLevel</code> (0&ndash;5), <code>timesPracticed</code>, <code>bestScore</code> (0&ndash;100), <code>createdAt</code>, <code>updatedAt</code></td>
+              <td><code>duaId</code>, <code>masteryLevel</code> (0&ndash;5), <code>timesPracticed</code>, <code>bestScore</code> (0&ndash;100), <code>createdAt</code>, <code>updatedAt</code>, <code>expiresAt</code></td>
               <td><strong>Owner only</strong></td>
               <td>Tracking dua, Qul, and short Surah mastery across devices</td>
             </tr>
             <tr>
               <td><strong>Firestore</strong><br /><code>users/{uid}/friends/{friendUid}</code></td>
-              <td><code>friendUid</code>, <code>displayName</code>, <code>friendCode</code>, <code>createdAt</code>, <code>updatedAt</code></td>
+              <td><code>friendUid</code>, <code>displayName</code>, <code>friendCode</code>, <code>createdAt</code>, <code>updatedAt</code>, <code>expiresAt</code></td>
               <td><strong>Owner only</strong></td>
               <td>Saving your connected Circle friends</td>
             </tr>
             <tr>
               <td><strong>Firestore</strong><br /><code>users/{uid}/badges/{badgeId}</code></td>
-              <td><code>badgeId</code>, <code>title</code>, <code>createdAt</code></td>
+              <td><code>badgeId</code>, <code>title</code>, <code>createdAt</code>, <code>expiresAt</code></td>
               <td><strong>Owner only</strong></td>
               <td>Recording earned learning &amp; streak badges</td>
             </tr>
             <tr>
               <td><strong>Firestore</strong><br /><code>leaderboard/{uid}</code></td>
-              <td><code>userId</code>, <code>displayName</code>, <code>friendCode</code>, <code>listed</code> (boolean), <code>totalXp</code>, <code>weeklyXp</code>, <code>weekKey</code>, <code>streakDays</code>, <code>lessonsCompleted</code>, <code>badgeCount</code>, <code>createdAt</code>, <code>updatedAt</code></td>
+              <td><code>userId</code>, <code>displayName</code>, <code>friendCode</code>, <code>listed</code> (boolean), <code>totalXp</code>, <code>weeklyXp</code>, <code>weekKey</code>, <code>streakDays</code>, <code>lessonsCompleted</code>, <code>badgeCount</code>, <code>createdAt</code>, <code>updatedAt</code>, <code>expiresAt</code></td>
               <td><strong>Signed-in users only</strong> when <code>listed == true</code>. You can opt out anytime in <em>Settings &rarr; Show on Public Leaderboard</em>. <strong>Never contains</strong> email, coordinates, city, salah checkmarks, calendar logs, or selected apps.</td>
               <td>Weekly friendly leaderboard &amp; friend code lookup</td>
             </tr>
@@ -601,8 +616,15 @@
     </section>
 
     <section id="deletion" aria-labelledby="deletion-heading">
-      <h2 id="deletion-heading">7. Data Retention &amp; Account Deletion Policy</h2>
-      <p>Your cloud account and progress remain stored only while your account is active. Local DataStore preferences remain on your device until you clear local data, uninstall the app, or delete your account.</p>
+      <h2 id="deletion-heading">7. Data Retention, 90-Day Inactivity Expiry &amp; Account Deletion</h2>
+      <div class="callout">
+        <p><strong>Google Play Account &amp; Data Deletion URL:</strong> This page includes the full account and data deletion instructions right here. Use your hosted Privacy Policy URL for <em>Privacy policy</em>, and add <code>#deletion</code> to the end of that exact same URL for Google Play Console&rsquo;s <em>Delete account URL</em> field.</p>
+      </div>
+      <ul>
+        <li><strong>Uninstall (On-Device Data):</strong> When you delete/uninstall Nasih from your phone, Android immediately removes all local DataStore preferences, optional coordinates, habit/Ramadan logs, selected app labels, and local alarms (<code>android:allowBackup="false"</code> prevents cloud backup copies).</li>
+        <li><strong>90-Day Inactivity Auto-Expiry (Cloud Firestore):</strong> Every Firestore record (<code>users/{uid}</code>, <code>duaProgress</code>, <code>friends</code>, <code>badges</code>, and <code>leaderboard/{uid}</code>) includes a rolling <code>expiresAt</code> timestamp set to <strong>90 days from your last activity</strong> and refreshed automatically whenever you open or use the app. When Firestore Time-To-Live (TTL) is enabled on the <code>expiresAt</code> field in Google Cloud / Firebase Console, inactive users&rsquo; cloud documents are automatically purged after 90 days without opening the app.</li>
+        <li><strong>Firebase Authentication Account:</strong> Because Android does not notify apps upon uninstall and Firestore TTL only deletes Firestore documents, Firebase Auth account records are deleted instantly via Option A below, by email request (Option C), or via an optional server-side scheduled cleanup job configured by the developer.</li>
+      </ul>
 
       <h3>Option A: Instant In-App Account &amp; Data Deletion</h3>
       <ol>
@@ -624,7 +646,9 @@
       <p>Go to <strong>Settings &rarr; Reset Local Data &amp; Turn Off Helpers</strong> to wipe local preferences, habit logs, selected apps, and optional coordinates while keeping your cloud account intact.</p>
 
       <h3>Option C: Deletion Request by Email (If You Uninstalled the App)</h3>
-      <p>Send an email to <a href="mailto:lethalyt798@gmail.com?subject=Nasih%20Account%20Deletion%20Request">lethalyt798@gmail.com</a> from the Google account email linked to your Nasih profile with the subject <code>Nasih Account Deletion Request</code>. Verified requests are processed by deleting your Firebase Authentication record and associated Firestore documents with no unnecessary retention (Google&rsquo;s underlying automated infrastructure backups expire on Google Cloud&rsquo;s standard rotation schedule).</p>
+      <p>Send a deletion request from the Google account email linked to your Nasih profile so we can verify ownership and delete your Firebase Authentication account and associated Firestore records with no unnecessary retention (Google&rsquo;s underlying automated infrastructure backups expire on Google Cloud&rsquo;s standard rotation schedule):</p>
+      <p><a class="cta" href="mailto:lethalyt798@gmail.com?subject=Nasih%20Account%20%26%20Data%20Deletion%20Request&body=Please%20permanently%20delete%20my%20Nasih%20account%20(com.aistudio.tariqdua.krmzpq)%20and%20all%20associated%20cloud%20data.">Email Deletion Request</a></p>
+      <p>Or email manually to <strong><a href="mailto:lethalyt798@gmail.com">lethalyt798@gmail.com</a></strong> with subject <code>Nasih Account &amp; Data Deletion Request</code>.</p>
     </section>
 
     <section id="rights" aria-labelledby="rights-heading">
@@ -671,7 +695,7 @@
   </main>
 
   <footer>
-    &copy; 2026 Nasih &bull; Package: <code>com.aistudio.tariqdua.krmzpq</code> &bull; Legal Version 1.4 &bull; Effective December 23, 2026 &bull; This page uses zero cookies, zero scripts, and zero trackers.
+    &copy; 2026 Nasih &bull; Package: <code>com.aistudio.tariqdua.krmzpq</code> &bull; Legal Version 1.5 &bull; Effective December 23, 2026 &bull; This page uses zero cookies, zero scripts, and zero trackers.
   </footer>
 </body>
 </html>
